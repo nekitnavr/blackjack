@@ -52,6 +52,19 @@ def populateHands():
     hands[i].append(deck.pop())
   # print(hands)
 
+def drawCard():
+    if not deck:
+        populateDeck()
+    return deck.pop()
+
+def formatCard(card):
+    value = card.value
+    suite = card.suite
+    return f'{value} of {suite}'
+
+def formatHand(hand):
+    return ', '.join(formatCard(card) for card in hand)
+
 def deal():
   print('Dealing starts!')
   print(f'Your cards are: {hands[0][0][0]} of {hands[0][0][1]} and {hands[0][1][0]} of {hands[0][1][1]}.')

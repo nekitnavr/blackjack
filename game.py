@@ -44,13 +44,11 @@ def handValue(hand):
 
 def populateHands():
   global hands, deck, players
-  print(players)
+  hands = []
   for i in range(players):
     hands.append([])
-    hands[i].append(deck.pop())
-  for i in range(players):
-    hands[i].append(deck.pop())
-  # print(hands)
+    for _ in range(2):
+      hands[i].append(drawCard())
 
 def drawCard():
     if not deck:
@@ -58,17 +56,56 @@ def drawCard():
     return deck.pop()
 
 def formatCard(card):
-    value = card.value
-    suite = card.suite
+    value = card[0]
+    suite = card[1]
     return f'{value} of {suite}'
 
 def formatHand(hand):
     return ', '.join(formatCard(card) for card in hand)
 
 def deal():
-  print('Dealing starts!')
-  print(f'Your cards are: {hands[0][0][0]} of {hands[0][0][1]} and {hands[0][1][0]} of {hands[0][1][1]}.')
-  print(f'Dealer\'s first card is: {hands[players-1][0][0]} of {hands[players-1][0][1]}.')
+  print('\nDealing starts!')
+  for i in range(players - 1):
+      if i == 0:
+        label = 'Your cards'  
+      else:
+        label = f'Player {i + 1} cards'  
+      print(f'{label}: {formatHand(hands[i])} (total: {handValue(hands[i])})')
+
+  print(f"Dealer's first card is: {formatCard(hands[players - 1][0])}.\n")
+
+def playerTurn(playerIndex):
+    hand = hands[playerIndex]
+    if playerIndex == 0:
+        name = 'You'
+    else:
+        name = f'Player {playerIndex + 1}'
+
+    while handValue(hand) < 21:
+        choice = input(f'{name} ({handValue(hand)}) — (h)it or (s)tand? ').strip().lower()
+        if choice in ('h', 'hit'):
+            card = drawCard()
+            hand.append(card)
+            print(f'{name} drew {formatCard(card)} (total: {handValue(hand)})')
+        elif choice in ('s', 'stand'):
+            break
+        else:
+            print("Enter 'h' to hit or 's' to stand.")
+
+    if handValue(hand) > 21:
+        print(f'{name} busted!')
+
+def dealerTurn():
+    dealerHand = hands[players - 1]
+    print(f"\nDealer reveals: {formatHand(dealerHand)} (total: {handValue(dealerHand)})")
+
+    while handValue(dealerHand) < 17:
+        card = drawCard()
+        dealerHand.append(card)
+        print(f'Dealer drew {formatCard(card)} (total: {handValue(dealerHand)})')
+
+    if handValue(dealerHand) > 21:
+        print('Dealer busted!')
 
 def play():
   print('Play')

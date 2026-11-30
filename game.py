@@ -16,16 +16,31 @@ def populateDeck():
       i+=1
   # print(deck)
 
-def choosePlayers(playerCount = None):
+def choosePlayerCount(playerCount = None):
   global players
-  if 2 <= playerCount <= 6:
-    players = playerCount
-    return
-  else:
-    print('Enter a valid player count to override')
-
   while players < 2 or players > 6:
-      players = int(input('How many players do you want (2 to 6): '))
+    try:
+      players = int(input('How many players (including dealer, 2 to 6): '))
+    except ValueError:
+      print('Please enter a whole number between 2 and 6.')
+
+def handValue(hand):
+  total = 0
+  aces = 0
+  for value, _ in hand:
+    if value in ('jack', 'queen', 'king'):
+      total += 10
+    elif value == 'ace':
+      total += 11
+      aces += 1
+    else:
+      total += value
+
+  while total > 21 and aces > 0:
+    total -= 10
+    aces -= 1
+
+  return total
 
 def populateHands():
   global hands, deck, players
@@ -48,7 +63,7 @@ def play():
 def startGame():
   print('Welcome to a blackjack table!')
   populateDeck()
-  choosePlayers(8)
+  choosePlayerCount()
   populateHands()
   deal()
   play()

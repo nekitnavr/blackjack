@@ -1,9 +1,16 @@
 # Milestone 4: Program and Reflection
 **Function Breakdown:**
--populateDeck() = creates a randomly shuffled deck of 52 cards by by assigning each value and suite to a random spot in the list Deck
--choosePlayerCount() = prompts the reader to list the number of players which can only be between 2 to 6. If the list a number out of the range or a decimal, it will prompt the reader to list the number within the ranger until the reader does it correctly.
--handValue() = calculates the total Blackjack score of a hand of cards, automatically lowering Aces from 11 points to 1 point if needed so the player doesn't go over 21.
-populateHand()
+- populateDeck() = creates a randomly shuffled deck of 52 cards by by assigning each value and suite to a random spot in the list Deck
+- choosePlayerCount() = prompts the reader to list the number of players which can only be between 2 to 6. If the list a number out of the range or a decimal, it will prompt the reader to list the number within the ranger until the reader does it correctly.
+- handValue() = calculates the total Blackjack score of a hand of cards, automatically lowering Aces from 11 points to 1 point if needed so the player doesn't go over 21.
+- populateHand() = it sets up the game by giving every player 2 starting cards
+- drawCard() = sets up a new round
+- formatCard() = returns the card's value and suite
+- formatHand() = returns two cards that the player is holding
+- deal() = ???
+- playerTurn() = goes through each player's turn, it starts asking the first player if they was hit or stand (hit means drawing another card while stand would end their turn and it will move on to the next players turn), when it adds to their hand it will print the new card and updated point total, when the loop ends it will check if the total is greater than 21, if it is then it will print "busted" and the player loses the game, after each loop ends it will move on to the next player's turn
+- dealerTurn() = simulates the final turn of the dealer in the blackjack, the deal keeps on drawing cards until their hand reaches 17, the loop ends when the dealer added to their hand 17 new cards or if their hand went over 21, it checks in the end if the dealer's hand went over 21, if it did it says "Dealer Busted!"
+- resolveOutcomes() = wraps up the round by declaring who won and who lost, 
 
 # Blackjack
 # Milestone 3: Progress Discussion

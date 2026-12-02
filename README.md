@@ -1,8 +1,9 @@
 # Milestone 4: Program and Reflection
 **Function Breakdown:**
-populateDeck() = creates a randomly shuffled deck of 52 cards by by assigning each value and suite to a random spot in the list Deck
-choosePlayerCount() = prompts the reader to list the number of players which can only be between 2 to 6. If the list a number out of the range or a decimal, it will prompt the reader to list the number within the ranger until the reader does it correctly.
-handValue() = 
+-populateDeck() = creates a randomly shuffled deck of 52 cards by by assigning each value and suite to a random spot in the list Deck
+-choosePlayerCount() = prompts the reader to list the number of players which can only be between 2 to 6. If the list a number out of the range or a decimal, it will prompt the reader to list the number within the ranger until the reader does it correctly.
+-handValue() = calculates the total Blackjack score of a hand of cards, automatically lowering Aces from 11 points to 1 point if needed so the player doesn't go over 21.
+populateHand()
 
 # Blackjack
 # Milestone 3: Progress Discussion

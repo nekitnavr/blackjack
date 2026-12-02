@@ -7,10 +7,12 @@
 - drawCard() = sets up a new round
 - formatCard() = returns the card's value and suite
 - formatHand() = returns two cards that the player is holding
-- deal() = ???
+- deal() = opening of the round by printing out each player's cards and totals, while revealing just the dealer's first card
 - playerTurn() = goes through each player's turn, it starts asking the first player if they was hit or stand (hit means drawing another card while stand would end their turn and it will move on to the next players turn), when it adds to their hand it will print the new card and updated point total, when the loop ends it will check if the total is greater than 21, if it is then it will print "busted" and the player loses the game, after each loop ends it will move on to the next player's turn
 - dealerTurn() = simulates the final turn of the dealer in the blackjack, the deal keeps on drawing cards until their hand reaches 17, the loop ends when the dealer added to their hand 17 new cards or if their hand went over 21, it checks in the end if the dealer's hand went over 21, if it did it says "Dealer Busted!"
-- resolveOutcomes() = wraps up the round by declaring who won and who lost, 
+- resolveOutcomes() = wraps up the round by declaring who won and who lost, outcomes: 1) if the player went over 21 and the dealer is busted - the player loses, 2) If the player didn't bust and the dealer did - the player wins, 3) if neither busted and the player's score is higher than the dealer's - the player wins, 3) if both have the exact same score - it's a tie , 4)the dealer has the higher score - the player loses
+- play() = runs the actual gameplay sequence of a single round once the cards are on the table
+- startGame() = launches the entire game from the very beginning in chronological order
 
 # Blackjack
 # Milestone 3: Progress Discussion

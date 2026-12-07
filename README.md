@@ -91,3 +91,20 @@ conditions like what happens by the time the deck is completely depleted and bot
 players still haven't reached 21. Thus, we will also implement a rule in our game
 that the player with the sum closest to 21 will win if both player’s sums haven’t
 surpassed 21.
+# Milestone 1   NOTE: We ended up changing our idea from Solitaire to blackjack. 
+Solitaire for Fun!
+Adithi Sugur, Svara Raut, Mikita Naurotski
+Solitaire is a popular card game that people play for fun and to pass the time. We want to make a digital version so people can play it on their computer without needing physical cards. Our program will let users play a simplified version of Solitaire with a graphical interface. Players will be able to move cards, follow the game rules and try to win.
+Shuffle and deal cards: The program will create a 52-card deck, shuffle it, and deal the cards.
+Move cards: Players can click on cards and move them between piles using the mouse.
+Check moves: The program will make sure moves follow the basic Solitaire rules and reject invalid moves.
+Check for a win: The program will tell the player when they have completed the game.
+If we finish the main features, we want to add a hint button. It would suggest a legal move when the player gets stuck. This would make the game easier for beginners, but we will focus on getting the main game working first. Additionally, this is a stretch goal because we would have to somehow make our algorithm understand which is the next best move, so essentially have it play solitaire.
+Lists to store the deck and card piles.
+Loops to shuffle, deal, and process cards.
+Conditionals to check if moves are allowed.
+Functions to organize different parts of the game.
+Randomization to shuffle the deck.
+Variables to keep track of cards and game progress.
+We used ChatGPT to brainstorm card game ideas and decide if Solitaire was realistic for a first-semester project. It suggested keeping the game simple and making the hint system a stretch goal. We decided to focus on the basic game first and only add extra features if we have time. We may also use AI to understand errors, learn Python concepts, and come up with test cases. We will test our code and make sure we understand how it works. We may also use our course materials and Python documentation. We will focus on making a basic version of Solitaire that works. We will leave out extra features like animations and sound effects unless we have time. We will split the work between our team members and test the features as we build them.
+

@@ -1,11 +1,13 @@
 import random
 
 players = 0
+# dealer's hand is always last(hands[players - 1])
 hands = []
 suites = ['hearts', 'spades', 'clubs', 'diamonds']
 values = [2,3,4,5,6,7,8,9,10,'jack', 'queen', 'king', 'ace']
 deck = [0]*52
 
+# Fill the deck with randomly shuffled cards
 def populateDeck():
   order = list(range(0,52))
   random.shuffle(order)
@@ -15,6 +17,7 @@ def populateDeck():
       deck[order[i]] = (value, suite)
       i+=1
 
+# Choose how players can be in the game, minimum 2, maximum 6
 def choosePlayerCount(playerCount = None):
   global players
   while players < 2 or players > 6:
@@ -23,6 +26,16 @@ def choosePlayerCount(playerCount = None):
     except ValueError:
       print('Please enter a whole number between 2 and 6.')
 
+# Returns the value of a single card
+def cardValue(card):
+  value, _ = card
+  if value in ('jack', 'queen', 'king'):
+      return 10
+  if value == 'ace':
+      return 11
+  return value
+
+# Returns the total value of a hand of cards
 def handValue(hand):
   total = 0
   aces = 0
@@ -41,6 +54,7 @@ def handValue(hand):
 
   return total
 
+# Fill the hands of players and dealer with cards in the start of the game
 def populateHands():
   global hands, deck, players
   hands = []
@@ -49,19 +63,23 @@ def populateHands():
     for _ in range(2):
       hands[i].append(drawCard())
 
+# Return the popped card from the top of the deck
 def drawCard():
   if not deck:
       populateDeck()
   return deck.pop()
 
+# Returns the description of a card in the format of: {value} of {suite}. Ex: 3 of spades
 def formatCard(card):
   value = card[0]
   suite = card[1]
   return f'{value} of {suite}'
 
+# Returns the descriptions of all cards in a hand. Ex: 3 of spades, jack of clubs, king of hearts
 def formatHand(hand):
     return ', '.join(formatCard(card) for card in hand)
 
+# Reveal what cards players and dealer have in the start of the game
 def deal():
   print('\nDealing starts!')
   for i in range(players - 1):
@@ -73,19 +91,36 @@ def deal():
 
   print(f"Dealer's first card is: {formatCard(hands[players - 1][0])}.\n")
 
+# Return a hint for a given hand accounting for the dealer's upcard
+def getHint(hand, dealerUpcard):
+  total = handValue(hand)
+  dealerUp = cardValue(dealerUpcard)
+
+  if total <= 11:
+    return 'Hint: You should hit, cannot bust with one card.'
+  if total >= 17:
+    return 'Hint: You should stand, your total is already strong.'
+  if dealerUp >= 7:
+    return 'Hint: You should hit, dealer shows a strong card (7 or higher).'
+  return 'Hint: You should stand, dealer shows a weak card (2 to 6), so dealer has a higher bust chance.'
+
+# Main logic of the game, players take turns to hit, stand or get a hint
 def playerTurn(playerIndex):
   hand = hands[playerIndex]
+  dealerUpcard = hands[players - 1][0]
   if playerIndex == 0:
     name = 'You'
   else:
     name = f'Player {playerIndex + 1}'
 
   while handValue(hand) < 21:
-    choice = input(f'{name} ({handValue(hand)}) — (h)it or (s)tand? ').strip().lower()
+    choice = input(f'{name} ({handValue(hand)}) — (h)it or (s)tand or (hint)? ').strip().lower()
     if choice in ('h', 'hit'):
       card = drawCard()
       hand.append(card)
       print(f'{name} drew {formatCard(card)} (total: {handValue(hand)})')
+    elif choice == 'hint':
+      print(getHint(hand, dealerUpcard))
     elif choice in ('s', 'stand'):
         break
     else:
@@ -94,6 +129,7 @@ def playerTurn(playerIndex):
   if handValue(hand) > 21:
       print(f'{name} busted!')
 
+# Dealer stands or hits
 def dealerTurn():
     dealerHand = hands[players - 1]
     print(f"\nDealer reveals: {formatHand(dealerHand)} (total: {handValue(dealerHand)})")
@@ -105,13 +141,14 @@ def dealerTurn():
 
     if handValue(dealerHand) > 21:
       print('Dealer busted!')
-      
+
+# Resolve the game based on the amount of points that each player has
 def resolveOutcomes():
   dealerTotal = handValue(hands[players - 1])
   if dealerTotal > 21:
-    dealer_busted = True
+    dealerBusted = True
   else:
-    dealer_busted = False
+    dealerBusted = False
 
   print('\n--- Results ---')
   for i in range(players - 1):
@@ -123,7 +160,7 @@ def resolveOutcomes():
 
     if total > 21:
       result = 'Bust (Lose)'
-    elif dealer_busted:
+    elif dealerBusted:
       result = 'Win'
     elif total > dealerTotal:
       result = 'Win'
@@ -134,6 +171,7 @@ def resolveOutcomes():
 
     print(f'{name}: {total} vs Dealer: {dealerTotal} -> {result}')
 
+# High level function that makes the game go, makes the players take turns and then let's the dealer take their turn
 def play():
   for i in range(players - 1):
     playerTurn(i)
@@ -150,6 +188,7 @@ def play():
 
   resolveOutcomes()
 
+# Starts the game
 def startGame():
   print('Welcome to a blackjack table!')
   populateDeck()

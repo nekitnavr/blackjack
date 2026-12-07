@@ -122,9 +122,9 @@ def playerTurn(playerIndex):
     elif choice == 'hint':
       print(getHint(hand, dealerUpcard))
     elif choice in ('s', 'stand'):
-        break
+      break
     else:
-        print("Enter 'h' to hit or 's' to stand.")
+      print("Enter 'h' to hit or 's' to stand or 'hint' to get a hint.")
 
   if handValue(hand) > 21:
       print(f'{name} busted!')

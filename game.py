@@ -18,7 +18,7 @@ def populateDeck():
       i+=1
 
 # Choose how players can be in the game, minimum 2, maximum 6
-def choosePlayerCount(playerCount = None):
+def choosePlayerCount():
   global players
   while players < 2 or players > 6:
     try:
